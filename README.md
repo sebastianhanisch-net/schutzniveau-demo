@@ -53,7 +53,7 @@ Alle Zahlen gelten für die genannten Aufgaben. Die Raster sind eingefroren (`sn
 | Prognosefehler: alle Mittel um 20 % falsch | Selbst die exakte DP verliert im Median 1,6 bis 2,0 %; bei 5 % Fehler etwa 0,1 %, bei 10 % 0,43 bis 0,49 %, bei 30 % 3,3 bis 4,4 % | `test_claims.py::test_raster_prognosefehler` |
 | Wann kostet die Regel mehr als der Fehler? | Aufgaben (je 1500), in denen EMSR-b mehr kostet als der Fehler: bei 5 % 146 bis 150, bei 10 % 35 bis 49, bei 20 % 3 bis 10, bei 30 % 0 bis 3 | `test_claims.py::test_raster_prognosefehler` |
 | Fehler je Klasse zufällig (σ 0,2 im Logarithmus) | Median 0,36 / 0,32 %, 95-%-Wert 4,8 / 5,1 %; in 99 / 109 Aufgaben kostet die Regel mehr | `test_claims.py::test_raster_prognosefehler` |
-| Gegenfall (gezielt gesucht) | Zwei untere Klassen zum selben Preis, die mittlere mit großer Streuung: EMSR-b verliert 6,94 %, mehr als der Fehler von ±20 % die exakte DP dort kostet (3,09 und 2,26 %) | `test_claims.py::test_falle` |
+| Gegenfall (gezielt gesucht) | Zwei untere Klassen zum selben Preis, die mittlere mit großer Streuung: EMSR-b verliert 6,94 %, mehr als der Fehler von ±20 % die exakte DP dort kostet (3,09 und 2,26 %), bei Mitteln 20 % zu niedrig bzw. zu hoch; Nachfrage gerundet normalverteilt, unter 0 auf 0 gesetzt | `test_claims.py::test_falle` |
 | Hängt das an der Ungleichheit? | Gleiche Streuung in allen Klassen (Variationskoeffizient 0,15 / 0,3 / 0,6) bei denselben Preisen: 0,20 / 1,81 / 4,68 % Verlust | `test_claims.py::test_falle` |
 | Wie groß wird der Verlust bei gezielter Suche? | Bis 11,7 % (drei Klassen, C = 60, siehe Suchraum in der App); mit drittem Preis höchstens 0,7 × zweiter noch 5,0 % (kein bewiesenes Maximum) | `test_claims.py::test_suche` |
 | Voreinstellung „Drei Klassen“ | EMSR-a, EMSR-b und DP schützen gleich (5 und 16); ohne Schutz gingen 33,4 % verloren; Mittel 20 % zu niedrig: 3,64 % bei allen drei | `test_claims.py::test_beispielaufgaben` |
@@ -136,9 +136,12 @@ pytest tests/ -v
 
 ## Literatur
 
-Lesestufe in Klammern. Littlewood (1972; Original nicht gelesen), Tutorial van Ryzin/Talluri (2005; Volltext in Teilen); Brumelle und McGill, Operations Research 41
-(1993; Kurzfassung); van Ryzin und McGill, Management Science 46 (2000; Textauszug); Ball und Queyranne, Operations Research 57 (2009; Original nicht gelesen);
-Lan, Dissertation (2009; Teile); Balseiro, Kroer und Kumar (Zusammenfassungen).
+- van Ryzin und Talluri, *An Introduction to Revenue Management*, INFORMS Tutorials in Operations Research 2005, Abschnitt 2.3: Littlewood-Regel, EMSR-a und
+  EMSR-b. Littlewood (1972), Belobaba und Brumelle/McGill (1993) sind nach diesem Text zitiert.
+- van Ryzin und McGill, *Revenue Management Without Forecasting or Optimization*, Management Science 46 (2000): Nachführen der Schutzniveaus, Voraussetzungen
+  der Konvergenz, Schrittfolge 200/(k+10) und das Zahlenbeispiel mit vier Klassen.
+- Ball und Queyranne (erschienen in Operations Research 57, 2009), zitiert nach Lan, *Robust Revenue Management with Limited Information*, Dissertation
+  University of Maryland 2008, Kapitel 3: feste Buchungsgrenzen und ihre Zusage, Los beim Runden. Lan führt das Arbeitspapier von 2006 an.
 
 ## Lokal ausführen
 

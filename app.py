@@ -346,9 +346,9 @@ Verteilung; Klasse $n$ bucht vollständig zuerst, Klasse 1 zuletzt. Keine Storno
             """
 Gerundet wird auf ganze Plätze (halbe aufwärts), begrenzt auf 0 bis C; ist der Preisbruch 1 oder größer, ist das Niveau 0.
 
-**Literatur** (Lesestufe in Klammern): Littlewood 1972, Nachdruck J. Revenue and Pricing Management 4 (2005) (Original nicht gelesen; Satz nach dem Tutorial
-von van Ryzin und Talluri 2005, Volltext in Teilen); Belobaba zu EMSR (über das Tutorial); Brumelle und McGill, Operations Research 41 (1993) (Kurzfassung):
-Optimalitätsbedingungen im statischen Modell; Zahlenbeispiel mit vier Klassen nach van Ryzin und McGill, Management Science 46 (2000) (Textauszug).
+**Literatur:** van Ryzin und Talluri, *An Introduction to Revenue Management*, INFORMS Tutorials in Operations Research 2005 (Abschnitt 2.3; dort zitiert:
+Littlewood 1972 zur Zwei-Klassen-Regel, Belobaba zu EMSR-a und EMSR-b, Brumelle und McGill 1993 zu den Optimalitätsbedingungen im statischen Modell);
+Zahlenbeispiel mit vier Klassen nach van Ryzin und McGill, Management Science 46 (2000).
             """
         )
 
@@ -527,8 +527,9 @@ aus den Klassen $i..m$ zusammen, $b_1 = C$), deren schlechtester Quotient aus Er
 Gesteuert wird mit dem laufenden Maximum der Niveaus; ganze Plätze entstehen je Niveau per Los. Konvergenz im Sinn der Quelle setzt unter anderem stationäre,
 unabhängige Nachfrage, eine unbeschränkte Schrittsumme und eine endliche Quadratsumme voraus; die konstante Schrittweite erfüllt das nicht.
 
-**Literatur** (Lesestufe in Klammern): Ball und Queyranne, Operations Research 57 (2009) (Kurzfassung, Original nicht gelesen); Lan, Dissertation 2009 (Teile);
-Balseiro, Kroer und Kumar (Zusammenfassungen); van Ryzin und McGill, Management Science 46 (2000) (Textauszug).
+**Literatur:** Ball und Queyranne (erschienen in Operations Research 57, 2009), zitiert nach Lan, *Robust Revenue Management with Limited Information*,
+Dissertation University of Maryland 2008 (Kapitel 3: feste Buchungsgrenzen, Los beim Runden, Anpassen während der Buchung; Lan führt das Arbeitspapier von 2006 an); van Ryzin und McGill, Management Science 46
+(2000) (Nachführen, Voraussetzungen der Konvergenz, Schrittfolge 200/(k+10) aus den dortigen Versuchen).
             """
         )
 

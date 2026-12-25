@@ -1,4 +1,4 @@
-"""Feste Buchungsgrenzen aus den Preisen allein (nach Ball/Queyranne 2009, Form wie bei Lan 2009 und Balseiro u. a.) und ihre Zusage.
+"""Feste Buchungsgrenzen aus den Preisen allein (nach Ball/Queyranne 2009, Form wie bei Lan, Dissertation 2008, Korollar 1) und ihre Zusage.
 
 Index 0 ist die teuerste Klasse. `grenzen[i]` (Buchungsgrenze, booking limit) ist die Höchstzahl der Annahmen aus den Klassen i..m-1 zusammen
 (Standard-Verschachtelung); grenzen[0] = C. „Zusage“ = schlechtester Quotient aus Erlös und Erlös bei Vorwissen über alle Anfragefolgen."""
