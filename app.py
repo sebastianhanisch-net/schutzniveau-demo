@@ -103,6 +103,17 @@ von Abfahrt zu Abfahrt). Alle Daten sind erfunden; ein Anwendungsbeispiel, keine
 Weiter unten: die Experimente mit Verdikt, **🚧 Wo die Annahmen enden** und der Expander **📐 Mathematische Formulierung**.
 """
 )
+
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/plaetze-freihalten-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Wer eine begrenzte Zahl von Plätzen zu verschiedenen Preisen verkauft, muss entscheiden, wie viele er für später buchende, besser zahlende Kunden freihält. Hält er zu wenig frei, sind die Plätze schon billig weg. Hält er zu viel frei, bleiben sie womöglich leer. Die Zahl der freigehaltenen Plätze heißt **Schutzniveau**. Kennt man die Chancen der Nachfrage, lässt sie sich berechnen; einfache Näherungsregeln liegen in der Demo meist nah an der genauen Rechnung. Ohne Vorhersage bleiben eine feste Grenze allein aus den Preisen, die einen Mindestanteil zusagt, und das Nachbessern nach jeder Abfahrt. Es ist ein vereinfachtes Modell mit erfundenen Zahlen.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/plaetze-freihalten-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
 if PR.ANSICHT_KEY not in st.session_state:
     st.session_state[PR.ANSICHT_KEY] = C.ANSICHT_MIT
 ansicht = st.radio("Ansicht", C.ANSICHTEN, horizontal=True, key=PR.ANSICHT_KEY)
@@ -504,6 +515,24 @@ def ansicht_ohne():
     )
     st.markdown("---")
     with st.expander("📐 Mathematische Formulierung"):
+        # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/plaetze-freihalten-erklaert.json, nicht von Hand ändern)
+        st.markdown(
+            r"""
+**Lesehilfe.** Gegeben sind eine begrenzte Zahl von Plätzen und Preisklassen, dazu in der Ansicht „Mit Prognose“ die Verteilung der Nachfrage; gesucht ist, wie viele Plätze man für die teureren Klassen freihält. In der Ansicht „Ohne Prognose“ sind nur die Preise bekannt.
+
+| Symbol | Bedeutung |
+|---|---|
+| $C$ | Zahl der Plätze einer Abfahrt |
+| $p_j$, $D_j$ | Preis und Nachfrage der Klasse j; die erste Klasse ist die teuerste |
+| $y_j$ | Plätze, die für die Klassen bis j gegen die nächstbilligere frei bleiben |
+| $V_j(x)$ | bester erwarteter Erlös der Klassen bis j aus x freien Plätzen |
+| $c$ | zugesagter Anteil am Erlös, den man mit Vorwissen erzielt hätte |
+| $\theta_i$ | nach jeder Abfahrt nachgeführtes Schutzniveau |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/plaetze-freihalten-erklaert.html#fachleute)
+            """
+        )
+        # erklaerseite:lesehilfe:end
         st.markdown(
             r"""
 **Gegeben:** $C$ Plätze, Preise $f_1 > \dots > f_m$, je Anfrage ein Platz, sofort und unwiderruflich. **Gesucht:** Buchungsgrenzen $b_i$ (höchstens $b_i$ Annahmen

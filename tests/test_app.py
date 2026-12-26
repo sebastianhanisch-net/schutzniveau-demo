@@ -79,7 +79,7 @@ def test_aufbau_der_ansicht(ansicht):
     experimente = [u for u in unter if u.startswith("🔬 Experiment")]
     assert len(experimente) == (5 if ansicht == C.ANSICHT_MIT else 3)
     labels = [e.label for e in at.expander]
-    assert labels[0] == ("So funktioniert Littlewood" if ansicht == C.ANSICHT_MIT else "So funktioniert die Grenze aus den Preisen")
+    assert labels[:2] == ["💬 In einfachen Worten", "So funktioniert Littlewood" if ansicht == C.ANSICHT_MIT else "So funktioniert die Grenze aus den Preisen"]
     assert labels[-1] == "📐 Mathematische Formulierung"
     assert len(at.get("plotly_chart")) == (5 if ansicht == C.ANSICHT_MIT else 7)
 
